@@ -6,7 +6,7 @@
 :root {
   --lh-progress-tracker-wrapper-height: 34px;
   --lh-progress-tracker-connector-container-min-width: 6px;
-  --lh-progress-tracker-width: 100%;
+  --lh-progress-tracker-length: 96px;
 
   --incomplete-border-color-mode: var(--mode-color-primary-800, --lh-color-primary-800);
   --incomplete-background-color-mode: transparent;
@@ -20,7 +20,11 @@
   --complete-border-color-mode: var(--lh-color-primary-500);
   --complete-color-mode: var(--lh-color-neutral-white);
 
-  width: var(--lh-progress-tracker-width);
+  width: var(--lh-progress-tracker-length);
+
+  @media (orientation: portrait) {
+    height: var(--lh-progress-tracker-length);
+  }
 }
 
 .lh-progress-tracker {
@@ -31,6 +35,11 @@
   padding-inline-start: 0;
   line-height: 0;
   @include add-spacing;
+
+  @media (orientation: portrait) {
+    flex-direction: column;
+    height: 100%;
+  }
 }
 
 .lh-progress-tracker__step {
@@ -83,7 +92,16 @@ $connector-style: (
     border-top-width: map.get($value, 'border-top-width');
     border-style: solid;
     height: 0;
-    width: var(--lh-progress-tracker-width);
+    width: var(--lh-progress-tracker-length);
+
+    @media (orientation: portrait) {
+      border-bottom-width: unset;
+      border-top-width: unset;
+      border-left-width: var(--lh-border-width-none);
+      border-right-width: map.get($value, 'border-top-width');
+      height: var(--lh-progress-tracker-length);
+      width: 0;
+    }
   }
 }
 
