@@ -147,6 +147,7 @@ export default class ProgressTracker extends LitehouseComponent {
             class="lh-progress-tracker__step lh-progress-tracker--${stepStatusClass}"
             aria-label="${ariaLabel}"
             aria-current="${ariaCurrent}"
+            @click=${this._completeStep}
           >
             ${stepContent}
           </li>
@@ -173,6 +174,28 @@ export default class ProgressTracker extends LitehouseComponent {
         ${this.renderSteps()}
       </ol>
     `;
+  }
+
+  private _completeStep(e: any) {
+    const el: Element = e.target;
+    if (!this.activeStep && el.classList.contains("lh-progress-tracker--incomplete")) {
+      this.activeStep = 0;
+      el.classList.replace("lh-progress-tracker--incomplete", "lh-progress-tracker--active-step");
+    }
+
+    if (
+      !el.classList.contains("lh-progress-tracker--active-step") ||
+      this.activeStep > this.steps
+    ) {
+      return;
+    }
+
+    if (this.activeStep >= this.steps) {
+      this.complete = true;
+    }
+
+    this.activeStep += 1;
+    el.classList.replace("lh-progress-tracker--active-step", "lh-progress-tracker--complete");
   }
 }
 customElements.get('lh-progress-tracker') || customElements.define('lh-progress-tracker', ProgressTracker);

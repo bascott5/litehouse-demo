@@ -195,4 +195,41 @@ describe('lh-progress-tracker', () => {
       });
     });
   });
+
+  describe('step click interaction: ', async () => {
+    it('should complete active step and increment activeStep when clicked', async () => {
+      const el = await fixture<ProgressTracker>(html`
+        <lh-progress-tracker steps="3" active-step="1"></lh-progress-tracker>
+      `);
+      const progressTrackerSteps = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__step');
+      const activeStep = progressTrackerSteps[0] as HTMLLIElement;
+
+      expect(el.activeStep).toBe(1);
+      expect(activeStep.className).toContain('lh-progress-tracker--active-step');
+
+      activeStep.click();
+      await el.updateComplete;
+
+      expect(el.activeStep).toBe(2);
+      expect(activeStep.className).toContain('lh-progress-tracker--complete');
+      expect(activeStep.className).not.toContain('lh-progress-tracker--active-step');
+    });
+
+    it('should not do anything when clicking a non-active step', async () => {
+      const el = await fixture<ProgressTracker>(html`
+        <lh-progress-tracker steps="3" active-step="1"></lh-progress-tracker>
+      `);
+      const progressTrackerSteps = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__step');
+      const secondStep = progressTrackerSteps[1] as HTMLLIElement;
+
+      expect(el.activeStep).toBe(1);
+      expect(secondStep.className).toContain('lh-progress-tracker--incomplete');
+
+      secondStep.click();
+      await el.updateComplete;
+
+      expect(el.activeStep).toBe(1);
+      expect(secondStep.className).toContain('lh-progress-tracker--incomplete');
+    });
+  });
 });

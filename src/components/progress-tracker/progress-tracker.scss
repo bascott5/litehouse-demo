@@ -55,12 +55,17 @@
   justify-content: center;
   min-height: var(--lh-progress-tracker-step-height);
   min-width: var(--lh-progress-tracker-step-width);
+  cursor: pointer;
 
   // styles-only for the icon check-bold
   .lh-icon {
     font-size: var(--lh-icon-size-xs);
     color: var(--lh-color-neutral-white);
     line-height: inherit;
+  }
+
+  span {
+    pointer-events: none;
   }
 }
 
