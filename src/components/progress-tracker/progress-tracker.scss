@@ -67,15 +67,24 @@
 .lh-progress-tracker__step-container {
   display: flex;
   justify-content: center;
+  @media (orientation: portrait) {
+    justify-content: start;
+    align-items: center;
+  }
+  
 }
 
 .lh-progress-tracker__context-container {
   position: absolute;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  margin-top: 35px;
+  margin-top: 34px;
+  @media (orientation: portrait) {
+    align-items: start;
+    margin-top: 0;
+    margin-left: 34px;
+  }
 }
 
 .lh-progress-tracker__title, 
