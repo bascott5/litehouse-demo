@@ -11,7 +11,7 @@ describe('lh-progress-tracker', () => {
   });
 
   it('should render with default values', async () => {
-    const el = await fixture(html`
+    const el = await fixture<ProgressTracker>(html`
       <lh-progress-tracker></lh-progress-tracker>
     `);
 
@@ -46,7 +46,7 @@ describe('lh-progress-tracker', () => {
     const incorrectNumOfSteps = 3;
 
     it('should display each detail if they equal the number of steps', async () => {
-      const el = await fixture(html`
+      const el = await fixture<ProgressTracker>(html`
         <lh-progress-tracker .details=${details} .steps="${correctNumOfSteps}"></lh-progress-tracker>
       `);
       const titles = el.shadowRoot.querySelectorAll('.lh-progress-tracker__title');
@@ -57,7 +57,7 @@ describe('lh-progress-tracker', () => {
     });
 
     it('should NOT display each detail if they DO NOT equal the number of steps', async () => {
-      const el = await fixture(html`
+      const el = await fixture<ProgressTracker>(html`
         <lh-progress-tracker .details=${details} .steps="${incorrectNumOfSteps}"></lh-progress-tracker>
       `);
       const titles = el.shadowRoot.querySelectorAll('.lh-progress-tracker__title');
@@ -73,7 +73,7 @@ describe('lh-progress-tracker', () => {
     const fakeAlignment = 'diagonal';
 
     it('should add correct class, if alignment exists', async () => {
-      const el = await fixture(html`
+      const el = await fixture<ProgressTracker>(html`
         <lh-progress-tracker alignment="${realAlignment}"></lh-progress-tracker>
       `);
       const progressTrackerEl = el.shadowRoot.querySelector('ol');
@@ -82,7 +82,7 @@ describe('lh-progress-tracker', () => {
     });
 
     it('should not add class, if alignment does not exist', async () => {
-      const el = await fixture(html`
+      const el = await fixture<ProgressTracker>(html`
         <lh-progress-tracker alignment="${fakeAlignment}"></lh-progress-tracker>
       `);
       const progressTrackerEl = el.shadowRoot.querySelector('ol');
@@ -98,7 +98,7 @@ describe('lh-progress-tracker', () => {
     const incorrectNumOfConnectors = 0;
 
     it('should render with correct number of steps', async () => {
-      const el = await fixture(html`
+      const el = await fixture<ProgressTracker>(html`
         <lh-progress-tracker steps="${correctNumOfSteps}"></lh-progress-tracker>
       `);
       const progressTrackerSteps = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__step');
@@ -109,7 +109,7 @@ describe('lh-progress-tracker', () => {
     });
 
     it('should render with at least two steps, if steps value is incorrect', async () => {
-      const el = await fixture(html`
+      const el = await fixture<ProgressTracker>(html`
         <lh-progress-tracker steps="${incorrectNumOfSteps}"></lh-progress-tracker>
       `);
       const progressTrackerSteps = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__step');
@@ -128,7 +128,7 @@ describe('lh-progress-tracker', () => {
     const incorrectActiveStep = steps + 1;
 
     it('should render with no active steps, if steps exists and has value of zero', async () => {
-      const el = await fixture(html`
+      const el = await fixture<ProgressTracker>(html`
         <lh-progress-tracker steps="${steps}" active-step="0"></lh-progress-tracker>
       `);
       const progressTrackerSteps = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__step');
@@ -139,7 +139,7 @@ describe('lh-progress-tracker', () => {
     });
 
     it('should render with an appropriate active step, if steps exists', async () => {
-      const el = await fixture(html`
+      const el = await fixture<ProgressTracker>(html`
         <lh-progress-tracker steps="${steps}" active-step="${correctActiveStep}"></lh-progress-tracker>
       `);
       const progressTrackerSteps = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__step');
@@ -154,7 +154,7 @@ describe('lh-progress-tracker', () => {
     });
 
     it('should not have active step, if active-step value is greater than steps value', async () => {
-      const el = await fixture(html`
+      const el = await fixture<ProgressTracker>(html`
         <lh-progress-tracker steps="${steps}" active-step="${incorrectActiveStep}"></lh-progress-tracker>
       `);
       const progressTrackerSteps = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__step');
@@ -169,7 +169,7 @@ describe('lh-progress-tracker', () => {
     const steps = 5;
 
     it('should render all steps and connectors as complete, if complete value is true even when active-step is not defined', async () => {
-      const el = await fixture(html`
+      const el = await fixture<ProgressTracker>(html`
         <lh-progress-tracker steps="${steps}" complete></lh-progress-tracker>
       `);
       const progressTrackerSteps = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__step');
@@ -185,7 +185,7 @@ describe('lh-progress-tracker', () => {
     });
 
     it('should render all steps and connectors as complete, if complete value is true and active-step is defined', async () => {
-      const el = await fixture(html`
+      const el = await fixture<ProgressTracker>(html`
         <lh-progress-tracker steps="${steps}" active-step="3" complete></lh-progress-tracker>
       `);
       const progressTrackerConnectors = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__connector');
@@ -193,6 +193,43 @@ describe('lh-progress-tracker', () => {
       progressTrackerConnectors.forEach((value) => {
         expect(value.className).toContain('lh-progress-tracker__step lh-progress-tracker--complete');
       });
+    });
+  });
+
+  describe('icons prop: ', async () => {
+    it('should display icons when icons array is provided', async () => {
+      const icons = [
+        'test1.png',
+        'test2.png',
+        'test3.png',
+      ];
+      const el = await fixture<ProgressTracker>(html`
+        <lh-progress-tracker steps="3" .icons=${icons}></lh-progress-tracker>
+      `);
+      const progressTrackerSteps = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__step');
+
+      expect(progressTrackerSteps.length).toBe(3);
+
+      const firstStepImg = progressTrackerSteps[0].querySelector('img');
+      const secondStepImg = progressTrackerSteps[1].querySelector('img');
+
+      expect(firstStepImg).toBeTruthy();
+      expect(secondStepImg).toBeTruthy();
+    });
+
+    it('should render default numerals when icons array is empty', async () => {
+      const el = await fixture<ProgressTracker>(html`
+        <lh-progress-tracker steps="3"></lh-progress-tracker>
+      `);
+      const progressTrackerSteps = el.shadowRoot.querySelectorAll('li.lh-progress-tracker__step');
+
+      expect(progressTrackerSteps.length).toBe(3);
+
+      const firstStepSpan = progressTrackerSteps[0].querySelector('span');
+      const secondStepSpan = progressTrackerSteps[1].querySelector('span');
+
+      expect(firstStepSpan?.textContent?.trim()).toBe('1');
+      expect(secondStepSpan?.textContent?.trim()).toBe('2');
     });
   });
 

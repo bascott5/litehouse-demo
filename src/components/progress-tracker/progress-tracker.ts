@@ -64,6 +64,14 @@ export default class ProgressTracker extends LitehouseComponent {
   @property({ type: Boolean, reflect: true })
   complete: boolean = false;
 
+  /** 
+   * Populates steps with custom icons rather than default numerals using their URLs.
+   * @type {string[]}
+   * @default []
+  */
+  @property({ type: Array, reflect: true, useDefault: true })
+  icons: string[] = [];
+
   // if not the last step, add the connector after step
   private getConnector = (i: number): TemplateResult<1> | null => {
     let connectorStatusClass = 'incomplete'; // Class representing state of connector status
@@ -101,8 +109,13 @@ export default class ProgressTracker extends LitehouseComponent {
 
     for (let i = 0; i < this.steps; i += 1) {
       let stepStatusClass = 'incomplete'; // Class representing state of step status
+
+      let iconContent = this.icons.length > i ? html`
+        <img src="${this.icons[i]}">
+      ` : html`${i + 1}`; // Content of icon
+
       let stepContent = html`
-        <span aria-hidden="true">${i + 1}</span>
+        <span aria-hidden="true">${iconContent}</span>
       `; // Content of step
 
       let detailsContent;
