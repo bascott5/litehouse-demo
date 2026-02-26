@@ -19,19 +19,54 @@ describe('lh-progress-tracker', () => {
       el,
       `
       <ol class="lh-progress-tracker lh-progress-tracker--alignment-center" aria-label="progress tracker">
-        <li class="lh-progress-tracker__step lh-progress-tracker--incomplete" aria-label="step 1" aria-current="false">
-          <span aria-hidden="true">1</span>
-        </li>
+        <div class="lh-progress-tracker__step-container">
+          <li class="lh-progress-tracker__step lh-progress-tracker--incomplete" aria-label="step 1" aria-current="false">
+            <span aria-hidden="true">1</span>
+          </li>
+        </div>
         <li aria-hidden="true" class="lh-progress-tracker__connector-wrapper">
           <div class="lh-progress-tracker__connector lh-progress-tracker--incomplete"></div>
         </li>
-        <li class="lh-progress-tracker__step lh-progress-tracker--incomplete" aria-label="step 2" aria-current="false">
-          <span aria-hidden="true">2</span>
-        </li>
+        <div class="lh-progress-tracker__step-container">
+          <li class="lh-progress-tracker__step lh-progress-tracker--incomplete" aria-label="step 2" aria-current="false">
+            <span aria-hidden="true">2</span>
+          </li>
+        </div>
       </ol>
       `,
     );
   });
+
+  describe('details prop: ', async () => {
+    const details = [
+      { title: 'Step 1 Title', description: 'Step 1 Description' },
+      { title: 'Step 2 Title', description: 'Step 2 Description' },
+    ];
+    const correctNumOfSteps = 2;
+    const incorrectNumOfSteps = 3;
+
+    it('should display each detail if they equal the number of steps', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker .details=${details} .steps="${correctNumOfSteps}"></lh-progress-tracker>
+      `);
+      const titles = el.shadowRoot.querySelectorAll('.lh-progress-tracker__title');
+      const descriptions = el.shadowRoot.querySelectorAll('.lh-progress-tracker__description');
+
+      expect(titles[0].textContent).toContain(`Step 1 Title`);
+      expect(descriptions[0].textContent).toContain(`Step 1 Description`);
+    });
+
+    it('should NOT display each detail if they DO NOT equal the number of steps', async () => {
+      const el = await fixture(html`
+        <lh-progress-tracker .details=${details} .steps="${incorrectNumOfSteps}"></lh-progress-tracker>
+      `);
+      const titles = el.shadowRoot.querySelectorAll('.lh-progress-tracker__title');
+      const descriptions = el.shadowRoot.querySelectorAll('.lh-progress-tracker__description');
+
+      expect(titles.length).toBe(0);
+      expect(descriptions.length).toBe(0);
+    });
+  })
 
   describe('alignment prop: ', async () => {
     const realAlignment = 'left';
