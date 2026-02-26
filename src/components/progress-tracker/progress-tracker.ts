@@ -8,6 +8,11 @@ import { classMap } from 'lit/directives/class-map.js';
 import { ClassMapReturnType } from '@/types/returnTypes';
 import LitehouseComponent from '@/utilities/base-classes/litehouse-component';
 
+interface Details {
+  title: string;
+  description: string;
+}
+
 /**
  * Progress tracker is used to display the progress of a multi-step process.
  * [Documentation](https://litehouse.bcbsnc.com/docs/index.html?path=/docs/components-progress-tracker--overview)
@@ -41,6 +46,15 @@ export default class ProgressTracker extends LitehouseComponent {
    */
   @property({ type: String, reflect: true, useDefault: true })
   alignment: Alignments = Alignments.Center;
+
+  /** 
+   * The details of each step.
+   * If the number of details isn't equal to the number of steps, they shouldn't display.
+   * @type {Details[]}
+   * @default []
+  */
+  @property({ type: Object, reflect: true, useDefault: true })
+  details: Details[] = [];
 
   /**
    *  Determines if all of the progress-tracker's steps are complete.
@@ -90,6 +104,17 @@ export default class ProgressTracker extends LitehouseComponent {
       let stepContent = html`
         <span aria-hidden="true">${i + 1}</span>
       `; // Content of step
+
+      let detailsContent;
+      if (this.details.length === this.steps) {
+        detailsContent = html`
+          <div class="lh-progress-tracker__context-container">
+            <h1 class="lh-progress-tracker__title">${ this.details[i].title }</h1>
+            <h2 class="lh-progress-tracker__description">${ this.details[i].description }</h2>
+          </div>
+        `;
+      }
+      
       let ariaLabel = `step ${i + 1}`; // Value for aria-label property; default value is step number
       let ariaCurrent = 'false'; // Value for aria-current property; default value is empty/false
 
@@ -125,10 +150,7 @@ export default class ProgressTracker extends LitehouseComponent {
           >
             ${stepContent}
           </li>
-          <div class="lh-progress-tracker__context-container">
-            <h1 class="lh-progress-tracker__title">Title</h1>
-            <h2 class="lh-progress-tracker__description">Description</h2>
-          </div>
+          ${detailsContent}
         </div>
         ${this.getConnector(i)}
       `;
