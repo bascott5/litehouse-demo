@@ -64,6 +64,35 @@
   }
 }
 
+.lh-progress-tracker__step-container {
+  display: flex;
+  justify-content: center;
+}
+
+.lh-progress-tracker__context-container {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 35px;
+}
+
+.lh-progress-tracker__title, 
+.lh-progress-tracker__description {
+  font-weight: normal;
+}
+
+.lh-progress-tracker__title {
+  font-size: 14px;
+  color: black;
+}
+
+.lh-progress-tracker__description {
+  font-size: 12px;
+  color: #45494B;
+}
+
 // The container for the progress-tracker connector
 .lh-progress-tracker__connector-wrapper {
   align-items: center;

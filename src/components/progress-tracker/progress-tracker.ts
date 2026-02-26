@@ -117,13 +117,19 @@ export default class ProgressTracker extends LitehouseComponent {
       }
 
       const htmlStep = html`
-        <li
-          class="lh-progress-tracker__step lh-progress-tracker--${stepStatusClass}"
-          aria-label="${ariaLabel}"
-          aria-current="${ariaCurrent}"
-        >
-          ${stepContent}
-        </li>
+        <div class="lh-progress-tracker__step-container">
+          <li
+            class="lh-progress-tracker__step lh-progress-tracker--${stepStatusClass}"
+            aria-label="${ariaLabel}"
+            aria-current="${ariaCurrent}"
+          >
+            ${stepContent}
+          </li>
+          <div class="lh-progress-tracker__context-container">
+            <h1 class="lh-progress-tracker__title">Title</h1>
+            <h2 class="lh-progress-tracker__description">Description</h2>
+          </div>
+        </div>
         ${this.getConnector(i)}
       `;
 
